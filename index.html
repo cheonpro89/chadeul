@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1216">
+<meta name="color-scheme" content="dark">
+<title>주식회사 차들 | 인천 엠파크 공식 실매물</title>
+<link rel="icon" href="assets/emblem.png">
+<style>
+/*
+  ─ 이 페이지는 무엇을 닮았나 ─
+  세 가지 재료 (서로 소재도 색도 다르게):
+  1) 쇼룸 유리창에 붙인 흰 종이 가격 스티커 — 흰 종이, 검정 글씨, 형광 민트 펜
+  2) 밤의 엠파크 허브 주차 베이 — 짙은 아스팔트 바닥, 흰 스톨 라인, 흰 번호판
+  3) 감열지 정비 영수증 — 크림색 종이, 가는 숫자
+  고른 것: 2) 주차 베이. 밤의 매매단지 아스팔트 차콜(#0C1216)이 바탕이고,
+  차 한 대가 베이 하나를 차지한다. 사진 위에 흰 번호판과 성능 스티커가 붙고,
+  그 아래 민트색 가격이 선다. 로고의 민트(#40C9C6)는 가격과 골라진 필터에만 쓴다.
+  숫자와 가격은 좁은 표지판 글꼴(Barlow Condensed), 읽는 글은 Pretendard.
+*/
+:root{
+  --bg:#0C1216;
+  --panel:#141D23;
+  --panel-2:#1D2A32;
+  --line:rgba(255,255,255,.09);
+  --text:#F1F5F6;
+  --quiet:#9FB2BA;
+  --faint:#7F949E;
+  --mint:#40C9C6;
+  --mint-ink:#04211F;
+  --kakao:#FEE500;
+  --kakao-ink:#191919;
+  --ok:#4ED3A1;
+  --warn:#F2B45A;
+  --alert:#F27D72;
+  --r:20px;
+  --r2:12px;
+  --fr:'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --fd:'Barlow Condensed', 'Pretendard', sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--fr);font-size:15px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+body.lock{overflow:hidden}
+img{max-width:100%}
+a{color:var(--mint)}
+button{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dim{color:var(--faint);font-weight:500}
+
+/* ── 상단: 쇼룸 간판 ── */
+.hero{
+  background:
+    radial-gradient(130% 100% at 50% -30%, #1E333C 0%, #111B21 52%, var(--bg) 100%);
+  padding:18px 0 6px;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emblem{width:54px;height:54px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 6px 18px rgba(0,0,0,.45)}
+.brand h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.trust{margin:3px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45}
+.hero-cta{display:flex;gap:8px;width:100%;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:48px;padding:0 14px;border:0;border-radius:14px;
+  text-decoration:none;font-weight:700;font-size:15px;line-height:1.2;
+  cursor:pointer;transition:transform .12s ease-out, opacity .12s ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{flex:none}
+.btn-kakao{background:var(--kakao);color:var(--kakao-ink)}
+.btn-ig{background:var(--panel-2);color:var(--text);font-weight:600}
+.btn-ig svg{color:var(--mint)}
+.btn-out{background:var(--panel-2);color:#D6E2E6;font-weight:600}
+.hero-cta .btn{flex:1 1 0}
+
+/* 쇼룸 재고판 */
+.lot{
+  margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(180deg,#16232B 0%, #121B21 100%);
+  border-radius:var(--r);padding:14px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.lot-l{display:flex;align-items:center;gap:12px;min-width:0}
+.lot-n{font-family:var(--fd);font-weight:600;font-size:54px;line-height:.95;color:var(--mint);letter-spacing:.01em}
+.lot-t strong{display:block;font-size:15px;font-weight:700}
+.lot-t span{display:block;font-size:12px;color:var(--quiet);margin-top:2px}
+.lot-r{font-size:12px;color:var(--quiet);text-align:right;line-height:1.5;flex:none}
+
+/* ── 검색·필터 ── */
+.bar{padding:14px 0 4px}
+.bar .wrap{display:flex;flex-direction:column;gap:10px}
+.bar-top{display:flex;gap:8px}
+.search{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  background:var(--panel);border-radius:14px;padding:0 14px;height:48px;
+}
+.search:focus-within{outline:2px solid var(--mint);outline-offset:-2px}
+.search svg{color:var(--quiet);flex:none}
+.search input{
+  flex:1;min-width:0;height:100%;border:0;background:none;color:var(--text);
+  font:inherit;font-size:15px;outline:0;-webkit-appearance:none;appearance:none;
+}
+.search input::placeholder{color:var(--faint)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.selwrap{position:relative;flex:none}
+.selwrap::after{
+  content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;
+  border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+}
+.selwrap select{
+  -webkit-appearance:none;appearance:none;height:48px;border:0;border-radius:14px;
+  background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:600;
+  padding:0 34px 0 13px;max-width:150px;
+}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;display:inline-flex;align-items:center;gap:5px;
+  height:44px;padding:0 15px;border:0;border-radius:999px;
+  background:var(--panel);color:#C7D6DB;font-size:14px;font-weight:600;cursor:pointer;
+  transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink)}
+.chip .cnt{font-family:var(--fd);font-size:14px;font-weight:600;opacity:.62}
+.chip[aria-pressed="true"] .cnt{opacity:.75}
+.result{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--quiet);min-height:28px}
+.result b{font-family:var(--fd);font-size:19px;font-weight:600;color:var(--text);margin-right:2px}
+#reset{border:0;background:none;color:var(--mint);font-size:13px;font-weight:600;padding:6px 4px;cursor:pointer;min-height:32px}
+
+/* ── 매물 베이 ── */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;padding:6px 0 10px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.car{
+  display:flex;flex-direction:column;width:100%;padding:0;text-align:left;
+  background:var(--panel);border:0;border-radius:var(--r);overflow:hidden;cursor:pointer;
+  transition:transform .14s ease-out;
+}
+.car:active{transform:scale(.985)}
+@media (hover:hover){.car:hover .ph img{transform:scale(1.035)}}
+.ph{position:relative;aspect-ratio:4/3;background:#0F171C;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease-out}
+.sticker{
+  position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;
+  height:27px;padding:0 10px;border-radius:999px;background:rgba(8,13,16,.78);
+  color:#F1F5F6;font-size:12px;font-weight:700;letter-spacing:.01em;
+}
+.sticker.inline{position:static;flex:none}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}
+.dot.warn{background:var(--warn)}
+.dot.alert{background:var(--alert)}
+.plate{
+  display:inline-block;background:#F3F5F5;color:#101619;border-radius:5px;
+  font-size:12.5px;font-weight:800;letter-spacing:.03em;padding:3px 7px;line-height:1.25;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35);
+}
+.ph .plate{position:absolute;right:10px;bottom:10px;font-size:13px;padding:4px 8px}
+.cb{padding:12px 15px 15px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.price{display:flex;align-items:baseline;gap:2px;color:var(--mint);font-family:var(--fd);font-weight:600;font-size:32px;line-height:1;letter-spacing:.005em}
+.price .pu{font-family:var(--fr);font-size:14px;font-weight:700;margin-left:2px}
+.cname{font-size:16px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:3px;text-wrap:balance}
+.cmeta{font-size:13px;color:var(--quiet);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{font-size:12px;font-weight:500;color:#C6D5DA;background:var(--panel-2);border-radius:8px;padding:4px 8px;line-height:1.25}
+.tag.more{color:var(--mint);font-family:var(--fd);font-weight:600;font-size:13.5px;padding:3px 7px}
+
+.empty{padding:44px 16px 30px;text-align:center;color:var(--quiet)}
+.empty strong{display:block;color:var(--text);font-size:17px;font-weight:700;margin-bottom:6px}
+.empty button{margin-top:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--mint);color:var(--mint-ink);font-weight:700;cursor:pointer}
+
+/* ── 회사 안내 ── */
+.foot{margin-top:28px;padding:26px 0 calc(30px + env(safe-area-inset-bottom));background:#090F12;border-top:1px solid var(--line)}
+.f-brand{display:flex;align-items:center;gap:12px}
+.f-brand img{width:44px;height:44px;border-radius:50%;flex:none}
+.f-brand strong{display:block;font-size:17px;font-weight:800}
+.f-brand span{display:block;font-size:12.5px;color:var(--quiet);margin-top:2px}
+.f-addr{margin:14px 0 0;font-size:14px;color:#D4E0E4}
+.f-cta{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.f-note{margin:16px 0 0;font-size:12.5px;line-height:1.65;color:var(--quiet)}
+.f-url{margin:8px 0 0;font-size:12.5px;color:var(--faint)}
+@media (min-width:720px){
+  .hero{padding-top:24px}
+  .hero-cta{width:auto;margin-top:0}
+  .hero-cta .btn{flex:none;padding:0 18px}
+  .brand h1{font-size:23px}
+  .lot-n{font-size:62px}
+  .f-cta{flex-direction:row}
+  .f-cta .btn{flex:1 1 0}
+}
+
+/* ── 차량 상세 시트 ── */
+.sheet-root{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sheet-root[hidden]{display:none}
+.backdrop{position:absolute;inset:0;background:rgba(3,7,9,.68)}
+.sheet{
+  position:relative;width:100%;max-width:600px;max-height:92vh;max-height:92dvh;
+  background:var(--bg);border-radius:22px 22px 0 0;
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:sheet-up .24s cubic-bezier(.2,.8,.25,1);
+  box-shadow:0 -10px 40px rgba(0,0,0,.5);
+}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media (min-width:720px){
+  .sheet-root{align-items:center;padding:24px}
+  .sheet{max-width:720px;max-height:88vh;max-height:88dvh;border-radius:24px}
+}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 18px}
+.kicker{font-size:12.5px;font-weight:600;color:var(--quiet)}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);display:grid;place-items:center;cursor:pointer}
+.x:active{transform:scale(.95)}
+.sheet-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sh-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0F171C}
+.sh-body{padding:16px 18px 22px;display:flex;flex-direction:column;gap:20px}
+.sh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sh-price{font-family:var(--fd);font-weight:600;font-size:42px;line-height:.95;color:var(--mint);letter-spacing:.005em}
+.sh-price .pu{font-family:var(--fr);font-size:16px;font-weight:700;margin-left:2px}
+.sh-name{margin:8px 0 8px;font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.sh-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.spec>div{background:var(--panel);border-radius:var(--r2);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.spec dt{font-size:12px;color:var(--quiet);line-height:1.3}
+.spec dd{margin:0;font-size:14.5px;font-weight:600;line-height:1.35}
+@media (min-width:640px){.spec{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sec h3{margin:0 0 8px;font-size:13.5px;font-weight:700;color:var(--quiet);letter-spacing:.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec h3 .hsub{font-size:12px;font-weight:500;color:var(--faint)}
+.sec h4{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--faint)}
+.none{margin:0;font-size:14px;color:var(--quiet)}
+.tags.all .tag{font-size:13px;padding:6px 10px}
+.comment{
+  margin:0;background:var(--panel);border-radius:16px;padding:14px 16px;
+  font-size:14px;line-height:1.68;color:#DCE6E9;white-space:pre-wrap;overflow-wrap:break-word;
+}
+.panel{background:var(--panel);border-radius:16px;padding:4px 14px}
+.panel + .panel{margin-top:8px}
+.panel.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px;line-height:1.35}
+.kv span{color:var(--quiet);flex:none}
+.kv b{font-weight:700;text-align:right}
+.kv b.ok{color:var(--ok)}
+.kv b.warn{color:var(--warn)}
+.kv b.alert{color:var(--alert)}
+.note{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--quiet)}
+.note a{font-weight:600;text-decoration:none}
+
+.sheet-foot{
+  flex:none;display:flex;flex-direction:column;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(12,18,22,.9), var(--bg) 45%);
+  border-top:1px solid var(--line);
+}
+.sheet-foot .btn-lg{min-height:52px;font-size:16px}
+.foot-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.foot-row .btn{min-height:48px;font-size:13.5px;padding:0 8px}
+@media (min-width:720px){
+  .sheet-foot{flex-direction:row;align-items:center;padding:12px 18px}
+  .sheet-foot .btn-lg{flex:1.3 1 0}
+  .foot-row{flex:2 1 0}
+  .sheet-foot .btn-lg{min-height:50px}
+  .foot-row .btn{min-height:50px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">
+        <img class="emblem" src="assets/emblem.png" alt="주식회사 차들 로고" width="54" height="54">
+        <div>
+          <h1>주식회사 차들</h1>
+          <p class="trust">인천 서구 엠파크 허브 343호 · 허위 없는 100% 실매물</p>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-kakao" href="https://open.kakao.com/me/chadeul" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 3.2C6.9 3.2 2.8 6.5 2.8 10.6c0 2.6 1.7 4.9 4.4 6.2-.2.9-.8 2.5-.9 2.9 0 .3.2.5.5.4.4-.1 2.2-1.4 3.2-2.1.7.1 1.4.2 2 .2 5.1 0 9.2-3.3 9.2-7.6S17.1 3.2 12 3.2z"/></svg>
+          카톡 문의
+        </a>
+        <a class="btn btn-ig" href="https://www.instagram.com/used_chadeul/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          인스타 DM
+        </a>
+      </div>
+    </div>
+
+    <div class="lot">
+      <div class="lot-l">
+        <span class="lot-n" id="lotN">63</span>
+        <div class="lot-t">
+          <strong>보유 실매물</strong>
+          <span>엠파크 등록 기준 · 2026.12.31</span>
+        </div>
+      </div>
+      <div class="lot-r">매입 · 판매<br>할부 · 보험 · 수출</div>
+    </div>
+  </div>
+</header>
+
+<section class="bar" aria-label="매물 검색과 필터">
+  <div class="wrap">
+    <div class="bar-top">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6 20.4 20.4"/></svg>
+        <input id="q" type="search" placeholder="차량명 · 차량번호 검색 (예: EV6, 52더2231)" autocomplete="off" enterkeyhint="search" aria-label="차량명 또는 차량번호 검색">
+      </label>
+      <div class="selwrap">
+        <select id="sort" aria-label="정렬">
+          <option value="new">최신 등록순</option>
+          <option value="price-asc">낮은 가격순</option>
+          <option value="price-desc">높은 가격순</option>
+          <option value="km-asc">주행거리 적은순</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="fuelChips" role="group" aria-label="연료 필터"></div>
+    <div class="chips" id="priceChips" role="group" aria-label="가격대 필터"></div>
+    <div class="result">
+      <span id="resultText" aria-live="polite"></span>
+      <button type="button" id="reset" hidden>조건 초기화</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <strong>조건에 맞는 매물이 없습니다</strong>
+    검색어나 필터를 바꿔 보세요. 새 매물은 매일 엠파크에 등록됩니다.
+    <br><button type="button" id="emptyReset">전체 매물 보기</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="f-brand">
+      <img src="assets/emblem.png" alt="" width="44" height="44">
+      <div>
+        <strong>주식회사 차들</strong>
+        <span>중고차 매입 · 판매 · 할부 · 보험 · 수출</span>
+      </div>
+    </div>
+    <p class="f-addr">인천 서구 염곡로 52 엠파크 허브 343호</p>
+    <div class="f-cta">
+      <a class="btn btn-kakao" href="https://open.kakao.com/me/chadeul" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 3.2C6.9 3.2 2.8 6.5 2.8 10.6c0 2.6 1.7 4.9 4.4 6.2-.2.9-.8 2.5-.9 2.9 0 .3.2.5.5.4.4-.1 2.2-1.4 3.2-2.1.7.1 1.4.2 2 .2 5.1 0 9.2-3.3 9.2-7.6S17.1 3.2 12 3.2z"/></svg>
+        카카오톡 오픈채팅으로 문의
+      </a>
+      <a class="btn btn-ig" href="https://www.instagram.com/used_chadeul/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        인스타그램 @used_chadeul
+      </a>
+    </div>
+    <p class="f-note">허위매물 0% — 이 페이지의 모든 매물은 엠파크에 실제 등록된 주식회사 차들(상사번호 150139)의 활성 매물만 모았습니다. 매물 정보와 사진은 엠파크 공식 등록 정보를 기준으로 하며(2026.12.31 확인), 가격과 재고는 변동될 수 있습니다.</p>
+    <p class="f-url">카카오톡 오픈채팅 · <a href="https://open.kakao.com/me/chadeul" target="_blank" rel="noopener">open.kakao.com/me/chadeul</a></p>
+  </div>
+</footer>
+
+<div class="sheet-root" id="sheetRoot" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+    <div class="sheet-head">
+      <span class="kicker">주식회사 차들 · 엠파크 공식 실매물</span>
+      <button type="button" class="x" id="shClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-scroll" id="shScroll"></div>
+    <div class="sheet-foot" id="shFoot"></div>
+  </section>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:20px 16px">
+    <p>매물 목록을 보려면 자바스크립트가 필요합니다. 카카오톡 오픈채팅(<a href="https://open.kakao.com/me/chadeul">open.kakao.com/me/chadeul</a>)이나 인스타그램 DM(<a href="https://www.instagram.com/used_chadeul/">@used_chadeul</a>)으로 문의해 주세요.</p>
+  </div>
+</noscript>
+
+<script id="carData" type="application/json">[{"id":"6121501860","name":"기아 EV6 롱 레인지 2WD 어스","price":2250,"year":"21년12월(22년형)","km":131421,"fuel":"전기","gear":"오토","color":"흰색","type":"SUV","disp":null,"carNo":"52더2231","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":31,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 트렁크,리어패널 교환\n-차    종 : 기아 EV6 롱레인지 어스\n-연    식 : 2021년 12월 (2022년식) \n-색    상 : 흰색 \n-주행거리 : 약 13.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-어라운드뷰,통풍,메모리,반자율 등\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 28일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"2회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (4,048,795원)","otherCar":"1회 (604,956원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261228","url":"https://www.m-park.co.kr/buy/detail/6121501860","photo":"assets/cars/6121501860.jpg"},{"id":"6121501643","name":"푸조 3008(2세대) 1.5 BlueHDi GT라인","price":1270,"year":"19년08월(19년형)","km":56928,"fuel":"디젤","gear":"오토","color":"갈색","type":"SUV","disp":"1,499cc","carNo":"43마1712","opts":["내비게이션","후방카메라","썬루프","스마트키","크루즈컨트롤","파워트렁크","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":30,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 푸조 3008 2세대 1.5 BlueHDi GT Line\n-연    식 : 2019년 8월 (2019년식) \n-색    상 : 갈색 \n-주행거리 : 약 5.7만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-파노라마썬루프,파워트렁크,차선이탈,후측방경고\n-짧은KM\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (12,085,000원)","otherCar":"1회 (1,362,566원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6121501643","photo":"assets/cars/6121501643.jpg"},{"id":"6121501360","name":"기아 EV3 롱 레인지 어스","price":3280,"year":"25년03월(26년형)","km":66912,"fuel":"전기","gear":"오토","color":"","type":"SUV","disp":null,"carNo":"60두5893","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":32,"comment":"안녕하세요!!\n주식회사 차들\n담당자입니다\n제가 직접 매입한 차량만 광고 하고있으며\n절대 허위매물은 취급하지 않습니다\n\n최고가 매입 최저가 판매\n친절히 상담 해드리겠습니다..*^^*\n\n\n▶▶▶▶▶▶▶▶차량설명◀◀◀◀◀◀◀◀\n\n사고유무: 완전무사고 차량이며, 오일한반울 세는곳 없습니다. (성능기록부 확인가능합니다)\n차 종: [기아]EV3 롱레인지 2WD 어스 (5인승)\n연 식: 2026 년 (2025-03-27)\n주행거리: 66,912km\n색 상: 아이보리실버\n내 / 외관: 실내크리닝 및 광택까지 완료한 차량입니다.\n옵션사항: 완전무사고,올양호,SOH100%,서라운드뷰,HUD,드라이브와이즈,빌트인캠,스마트키3(카드키),타이어최상,비흡연,1인신조\n\n★★★★★ SOH100% ★★★★★\n2027년12월29일 기준 SOH측정 하였습니다\n\n▶▶▶▶▶ 허위매물일 시 헛걸음 보상 및 경비100만원 지원 ◀◀◀◀◀\n▶▶▶▶▶ 허위매물일 시 헛걸음 보상 및 경비100만원 지원 ◀◀◀◀◀\n▶▶▶▶▶ 허위매물일 시 헛걸음 보상 및 경비100만원 지원 ◀◀◀◀◀\n\n\n▶▶▶▶▶▶▶▶차량관리상태◀◀◀◀◀◀◀◀\n\n★엔진:부조현상이나 잡소리 없이 완벽한 컨디션 유지\n★미션:변속슬립이나 튕김현상 전혀 없으며 완벽한 컨디션 유지\n★하체 및 기타:오일누유 전혀 없으며 작동 안되는 부분 일체 없습니다\n★타이어 및 소모품상태: 타이어 최근 교체하였스며 엔진오일및 소모품관리 상태를 마친 차량입니다\n★비흡연 차량으로 소모품교환 및 모든정비를 마친 상태이며 실내 주차장에 전시 되어 있습니다\n\n\n▶▶▶▶▶▶▶▶문의방법◀◀◀◀◀◀◀◀\n\n언제든 연락주시면 상세하게 설명 드리도록 하겠습니다\n차량은 인천 서구 엠파크허브 [주식회사 차들] 343호에서 보실수 있습니다\n거리가 너무 멀거나 도저히 차량 보러오실 시간이 안되시면 언제든지 편하게 말씀해주세요\n출장 서비스 및 탁송도 가능 합니다\n\n\n▶▶▶▶▶▶▶▶차량 구입 방법◀◀◀◀◀◀◀◀\n\n★전액 무보증=무설정 할부가능 국내 최저 이율로 맞춰 드리겠습니다\n★전액현금 구매 및 기존차량과 대차도 가능합니다\n★카드 구매 및 현금영수증 세금계산서 100% 발급 가능합니다","check":{"date":"2026년 12월 21일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (2,002,000원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6121501360","photo":"assets/cars/6121501360.jpg"},{"id":"6091500955","name":"현대 LF쏘나타 LPi 렌터카 모던","price":490,"year":"14년06월(15년형)","km":199549,"fuel":"LPG","gear":"오토","color":"","type":"중형차","disp":"1,999cc","carNo":"125가1065","opts":["내비게이션","후방카메라","스마트키"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","알루미늄휠","가죽시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서"],"optCount":17,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순판금도색 있음)\n-차    종 : 현대 LF 쏘나타 LPI 모던\n-연    식 : 2014년 6월 (2015년식) \n-색    상 : 흰색 \n-주행거리 : 약 19.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-버튼시동,내비매립,블랙박스,하이패스\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"있음","identification":"양호","change":"0회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"4회","usedChange":"있음","numberChange":"1회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6091500955","photo":"assets/cars/6091500955.jpg"},{"id":"6091500801","name":"현대 넥쏘 FCEV 프리미엄","price":1140,"year":"19년12월(20년형)","km":173836,"fuel":"수소+전기","gear":"오토","color":"","type":"SUV","disp":null,"carNo":"20서3112","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":33,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 현대 넥쏘 프리미엄\n-연    식 : 2019년 12월 (2020년식) \n-색    상 : 청색 \n-주행거리 : 약 17.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-보험이력 0\n-풀옵션\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"3회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6091500801","photo":"assets/cars/6091500801.jpg"},{"id":"6091500754","name":"기아 더 뉴모닝(JA) 1.0 가솔린 트렌디","price":1370,"year":"26년05월(26년형)","km":10679,"fuel":"가솔린","gear":"오토","color":"","type":"경차","disp":"998cc","carNo":"143거2206","opts":["내비게이션","후방카메라","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","크루즈컨트롤","열선핸들","차선이탈 경보시스템","고속도로주행보조"],"optCount":20,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 기아 더 뉴 모닝 (JA) 1.0 가솔린 트렌디\n-연    식 : 2026년 5월 (2026년식) \n-색    상 : 쥐색 \n-주행거리 : 약 1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-정품내비,버튼시동,컨비니언스 추가\n-보험이력 0\n-단순도색도 없는 완전무사고\n-제조사AS 가능\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6091500754","photo":"assets/cars/6091500754.jpg"},{"id":"6091500680","name":"현대 제네시스DH G380 AWD 프레스티지","price":940,"year":"15년07월(16년형)","km":168965,"fuel":"가솔린","gear":"오토","color":"","type":"대형차","disp":"3,778cc","carNo":"43주4866","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조","고스트도어"],"optCount":38,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (운전석앞도어,앞휀다 단순교환)\n-차    종 : 현대 제네시스DH G380 프레스티지 AWD\n-연    식 : 2015년 7월 (2016년식) \n-색    상 : 검정색 \n-주행거리 : 약 16.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-파노라마썬루프\n-드라이빙어시스트\n-4륜구동\n-카드키+스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"2회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (4,631,492원)","otherCar":"0회 (0원)","ownerChange":"2회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6091500680","photo":"assets/cars/6091500680.jpg"},{"id":"6091500142","name":"기아 봉고Ⅲ화물 냉동탑차 1톤 킹캡","price":890,"year":"15년10월(16년형)","km":163181,"fuel":"디젤","gear":"오토","color":"","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"863도8182","opts":["후방카메라","열선핸들"],"optsAll":["후방카메라","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","ABS","TCS","후방감지센서","열선핸들"],"optCount":9,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 소형화물 [냉동탑]봉고3 1.0톤/킹캡/초장축/(CRDi) 럭셔리\n-연    식 : 2016년 10월 (2016년식) \n-색    상 : 흰색 \n-주행거리 : 약 16.3만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-듀얼컴프\n-후방카메라\n-스윙사이드도어\n-오토미션\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"있음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (1,152,098원)","otherCar":"1회 (669,257원)","ownerChange":"8회","usedChange":"있음","numberChange":"7회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6091500142","photo":"assets/cars/6091500142.jpg"},{"id":"6051500341","name":"기아 K7 프리미어 하이브리드 노블레스","price":1450,"year":"19년10월(20년형)","km":179236,"fuel":"가솔린+전기","gear":"오토","color":"","type":"준대형차","disp":"2,359cc","carNo":"388거9680","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","고속도로주행보조"],"optCount":33,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (조수석 앞휀다 단순교환)\n-차    종 : 기아 K7 프리미어 하이브리드 노블레스\n-연    식 : 2019년 10월 (2020년식) \n-색    상 : 검정색 \n-주행거리 : 약 17.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-헤드업디스플레이,후측방,차선이탈 등\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"3회 (3,506,900원)","otherCar":"2회 (1,263,520원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"5"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6051500341","photo":"assets/cars/6051500341.jpg"},{"id":"6011501380","name":"기아 뉴 신형K5 2.0 가솔린 프레스티지","price":800,"year":"18년10월(19년형)","km":184197,"fuel":"가솔린","gear":"오토","color":"","type":"중형차","disp":"1,999cc","carNo":"37소6458","opts":["내비게이션","후방카메라","열선핸들","스마트키","HUD"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","열선핸들","HUD(헤드업디스플레이)"],"optCount":23,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고기아 더 뉴 K5 2세대 가솔린 2.0 프레스티지\n-연    식 : 2018년 10월 (2019년식) \n-색    상 : 검정색 \n-주행거리 : 약 18.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-UVO네비\n-사제HUD 장착\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (289,960원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/6011501380","photo":"assets/cars/6011501380.jpg"},{"id":"5091501135","name":"미니 쿠퍼(3세대) 5도어 1.5","price":970,"year":"19년03월(19년형)","km":95930,"fuel":"가솔린","gear":"오토","color":"","type":"소형차","disp":"1,499cc","carNo":"06루4862","opts":["내비게이션","후방카메라","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","알루미늄휠","HID/LED 헤드램프","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","후방감지센서","크루즈컨트롤"],"optCount":20,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 미니 쿠퍼 5도어 기본형\n-연    식 : 2019년 3월 (2019년식) \n-색    상 : 빨간색 \n-주행거리 : 약 9.6만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-병적관리차량\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (6,389,790원)","otherCar":"1회 (804,750원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261223","url":"https://www.m-park.co.kr/buy/detail/5091501135","photo":"assets/cars/5091501135.jpg"},{"id":"6121501334","name":"현대 포터II CRDi 슈퍼캡 초장축 하이슈퍼","price":740,"year":"13년10월(14년형)","km":131733,"fuel":"디젤","gear":"오토","color":"청색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"85고2581","opts":[],"optsAll":["가죽시트","열선시트","CD/MP3 플레이어","ABS","하이패스","후방감지센서"],"optCount":6,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 소형화물 [카고]포터2 1.0톤/슈퍼캡/초장축/(CRDi) 하이슈퍼\n-연    식 : 2013년 10월 (2014년식) \n-색    상 : 청색 \n-주행거리 : 약 13.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-ABS\n-중량짐용후륜현가\n-LD \n-오토미션\n-블루투스,전동접이미러,핸들리모컨,하이패스\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 18일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (354,878원)","otherCar":"3회 (3,234,566원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"4"},"demoDay":"20261218","url":"https://www.m-park.co.kr/buy/detail/6121501334","photo":"assets/cars/6121501334.jpg"},{"id":"6121501216","name":"쉐보레(대우) 더 넥스트 스파크 LTZ","price":610,"year":"18년06월(18년형)","km":49406,"fuel":"가솔린","gear":"오토","color":"쥐색","type":"경차","disp":"999cc","carNo":"47서2350","opts":["내비게이션","후방카메라","스마트키","크루즈컨트롤","차선이탈 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","후방감지센서","크루즈컨트롤","차선이탈 경보시스템"],"optCount":19,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순판금有)\n-차    종 : 쉐보레 더 넥스트 스파크 LTZ C-TECH\n-연    식 : 2018년 6월 (2018년식) \n-색    상 : 쥐색 \n-주행거리 : 약 4.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-스타일패키지,마이링크,스마트키 추가\n-오토미션\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 17일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"2회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"3회 (2,057,824원)","otherCar":"2회 (1,620,799원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"5"},"demoDay":"20261217","url":"https://www.m-park.co.kr/buy/detail/6121501216","photo":"assets/cars/6121501216.jpg"},{"id":"6121501134","name":"기아 봉고Ⅲ화물 윙바디 1톤","price":970,"year":"16년04월(16년형)","km":113833,"fuel":"디젤","gear":"오토","color":"흰색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"85노8559","opts":["후방카메라"],"optsAll":["후방카메라","블랙박스","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","ABS","TCS","후방감지센서"],"optCount":9,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (본넷 단순교환)\n-차    종 : 소형화물 [윙바디]봉고3 1.0톤/킹캡/초장축/(CRDi) 럭셔리\n-연    식 : 2016년 4월 (2016년식) \n-색    상 : 흰색 \n-주행거리 : 약 11.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-룸미러후방카메라 추가\n-엔진밋션 상태 최상\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 16일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (12,238,005원)","otherCar":"4회 (15,091,733원)","ownerChange":"5회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"6"},"demoDay":"20261216","url":"https://www.m-park.co.kr/buy/detail/6121501134","photo":"assets/cars/6121501134.jpg"},{"id":"6081501234","name":"현대 신형 싼타페 R2.0 2WD 프레스티지","price":1340,"year":"18년05월(19년형)","km":186744,"fuel":"디젤","gear":"오토","color":"","type":"SUV","disp":"1,995cc","carNo":"34더5424","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":34,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 현대 싼타페 TM 디젤 2.0 2WD 프레스티지\n-연    식 : 2018년 5월 (2019년식) \n-색    상 : 흰색 \n-주행거리 : 약 18.6만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-인테리어 디자인 셀렉션2\n-현대스마트센스2\n-KRELL+SVM\n-TECH PLUS\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 16일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"3회 (1,709,945원)","otherCar":"4회 (3,972,623원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"7"},"demoDay":"20261216","url":"https://www.m-park.co.kr/buy/detail/6081501234","photo":"assets/cars/6081501234.jpg"},{"id":"5121502309","name":"벤츠 GLE클래스(4세대) GLE 53 AMG 4매틱+ 쿠페","price":6550,"year":"21년11월(21년형)","km":49970,"fuel":"가솔린+전기","gear":"오토","color":"","type":"SUV","disp":"2,999cc","carNo":"353더1551","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조","고스트도어"],"optCount":38,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 벤츠 GLE 클래스 W167 GLE 53 AMG 4MATIC 플러스 쿠페\n-연    식 : 2021년 11월 (2021년식) \n-색    상 : 다크그레이 \n-주행거리 : 약 5만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-파노라마썬루프,통풍시트,어댑티브크루즈,어라운드뷰 등\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 12월 16일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (1,485,960원)","otherCar":"2회 (2,572,197원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261216","url":"https://www.m-park.co.kr/buy/detail/5121502309","photo":"assets/cars/5121502309.jpg"},{"id":"6111500967","name":"테슬라 모델 Y AWD 퍼포먼스","price":4780,"year":"25년05월(25년형)","km":46126,"fuel":"전기","gear":"오토","color":"","type":"SUV","disp":null,"carNo":"47무2859","opts":["내비게이션","후방카메라","통풍시트","열선핸들","파워트렁크","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","4WD(4륜구동)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","후방감지센서","전방감지센서","전자식 파킹브레이크","열선핸들","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":27,"comment":"","check":{"date":"2026년 12월 02일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"2회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"3회 (11,779,055원)","otherCar":"1회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 1 회 침수 0 회 도난 0 회","count":"4"},"demoDay":"20261211","url":"https://www.m-park.co.kr/buy/detail/6111500967","photo":"assets/cars/6111500967.jpg"},{"id":"6121500738","name":"KG모빌리티(쌍용) 베리 뉴 티볼리 1.5 가솔린 2WD V3","price":1050,"year":"22년07월(22년형)","km":104540,"fuel":"가솔린","gear":"오토","color":"회색","type":"SUV","disp":"1,497cc","carNo":"153조1869","opts":["내비게이션","후방카메라","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서","크루즈컨트롤","열선핸들","차선이탈 경보시스템"],"optCount":22,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : KG모빌리티(쌍용) 베리 뉴 티볼리 2WD 가솔린 1.5 V3 \n-연    식 : 2022년 7월 (2022년식) \n-색    상 : 회색 \n-주행거리 : 약 10.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-9인치 정품내비게이션\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 10일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"1회 (274,029원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261210","url":"https://www.m-park.co.kr/buy/detail/6121500738","photo":"assets/cars/6121500738.jpg"},{"id":"6121500645","name":"BMW X4 20d xDrive x라인","price":1240,"year":"16년09월(16년형)","km":173974,"fuel":"디젤","gear":"오토","color":"흰색","type":"SUV","disp":"1,995cc","carNo":"28두0302","opts":["내비게이션","후방카메라","썬루프","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템"],"optCount":32,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : BMW X4 (F26) xDrive 20d\n-연    식 : 2016년 9월 (2016년식) \n-색    상 : 흰색 \n-주행거리 : 약 17.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-신형디스플레이\n-차선이탈,컴포트억세스(도어손잡이터치)\n-브라운시트\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 12월 09일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (1,529,294원)","otherCar":"0회 (0원)","ownerChange":"2회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261209","url":"https://www.m-park.co.kr/buy/detail/6121500645","photo":"assets/cars/6121500645.jpg"},{"id":"6111502009","name":"BMW 3시리즈(6세대) 320d","price":480,"year":"13년05월(13년형)","km":180314,"fuel":"디젤","gear":"오토","color":"남색","type":"준중형차","disp":"1,995cc","carNo":"13나4960","opts":["내비게이션","후방카메라","썬루프","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤"],"optCount":26,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순판금 有)\n-차    종 : BMW 3시리즈 (F30) 320d\n-연    식 : 2013년 5월 (2013년식) \n-색    상 : 남색 \n-주행거리 : 약 18만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-애플 카플레이 장착\n-블랙박스\n-하이패스 장착\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 11월 30일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"3회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (4,914,880원)","otherCar":"2회 (573,815원)","ownerChange":"11회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261130","url":"https://www.m-park.co.kr/buy/detail/6111502009","photo":"assets/cars/6111502009.jpg"},{"id":"6081500464","name":"현대 더 뉴그랜드스타렉스 어린이버스 15인승 디젤","price":1250,"year":"18년07월(19년형)","km":112145,"fuel":"디젤","gear":"오토","color":"노란","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"71주6463","opts":["내비게이션","후방카메라"],"optsAll":["내비게이션(매립)","후방카메라","블랙박스","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서","오토 슬라이딩도어","사이드스텝"],"optCount":19,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (뒤휀더 단순판금)\n-차    종 : 현대 더 뉴 그랜드 스타렉스 어린이보호차 15인승\n-연    식 : 2018년 7월 (2019년식) \n-색    상 : 노란색 \n-주행거리 : 약 11.2만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-안드로이드오토,자동문 등 편의사양\n-키 2개 보유\n-과거 통학버스 등록차량이므로 재등록 가능\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 25일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (1,020,488원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261125","url":"https://www.m-park.co.kr/buy/detail/6081500464","photo":"assets/cars/6081500464.jpg"},{"id":"6081500196","name":"기아 더 뉴카니발(YP) 9인승 디젤 노블레스","price":1320,"year":"19년03월(19년형)","km":121730,"fuel":"디젤","gear":"오토","color":"흰색","type":"RV/승합","disp":"2,199cc","carNo":"361가7399","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","열선핸들","오토 슬라이딩도어","파워 트렁크"],"optCount":30,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순판금도장)\n-차    종 : 기아 더 뉴 카니발 디젤 9인승 노블레스\n-연    식 : 2019년 3월 (2019년식) \n-색    상 : 흰색 \n-주행거리 : 약 12.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-듀얼썬루프 추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 25일","accident":"무","simple":"있음","flood":"없음","usedChange":"있음","identification":"양호","change":"0회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (1,874,641원)","otherCar":"0회 (0원)","ownerChange":"3회","usedChange":"있음","numberChange":"2회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261125","url":"https://www.m-park.co.kr/buy/detail/6081500196","photo":"assets/cars/6081500196.jpg"},{"id":"6041501851","name":"KG모빌리티(쌍용) 더 뉴렉스턴 스포츠 2.2 4WD 프레스티지","price":1570,"year":"22년03월(22년형)","km":142840,"fuel":"디젤","gear":"오토","color":"쥐색","type":"픽업","disp":"2,157cc","carNo":"819서3235","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","4WD(4륜구동)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","에어백(운전석)","에어백(동반석)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","크루즈컨트롤","열선핸들","차선이탈 경보시스템","후측방 경보시스템(BSD)","고속도로주행보조"],"optCount":26,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : KG모빌리티(쌍용) 더 뉴 렉스턴 스포츠 디젤 2.2 4WD 프레스티지\n-연    식 : 2022년 3월 (2022년식) \n-색    상 : 쥐색 \n-주행거리 : 약 14.3만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-후측방,차선유지,전방추돌,긴급제동,LED라이트,스마트드라이빙1+2,정품내비,20인치휠\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 25일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (530,000원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261125","url":"https://www.m-park.co.kr/buy/detail/6041501851","photo":"assets/cars/6041501851.jpg"},{"id":"5121500966","name":"아우디 A6(4세대) 35 TDI 콰트로 컴포트","price":1350,"year":"18년05월(18년형)","km":121530,"fuel":"디젤","gear":"오토","color":"쥐색","type":"중형차","disp":"1,968cc","carNo":"174나3799","opts":["내비게이션","후방카메라","썬루프","스마트키","크루즈컨트롤","파워트렁크","HUD"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","파워 트렁크","HUD(헤드업디스플레이)"],"optCount":30,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 아우디 뉴A6 35 TDI 콰트로\n-연    식 : 2018년 5월 (2018년식) \n-색    상 : 회색 \n-주행거리 : 약 12.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다. (장기렌트 인수)\n-헤드업디스플레이,파워크렁크,브라운시트\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 25일","accident":"무","simple":"없음","flood":"없음","usedChange":"있음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (3,914,096원)","otherCar":"0회 (0원)","ownerChange":"2회","usedChange":"있음","numberChange":"1회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261125","url":"https://www.m-park.co.kr/buy/detail/5121500966","photo":"assets/cars/5121500966.jpg"},{"id":"6111501619","name":"르노(삼성) XM3 1.3 TCe RE 시그니처","price":940,"year":"20년06월(20년형)","km":59810,"fuel":"가솔린","gear":"오토","color":"검정","type":"SUV","disp":"1,332cc","carNo":"270가9774","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","SPAS(자동주차)","열선핸들","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":31,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 성능기록부 참고\n-차    종 : 르노코리아(삼성) XM3 1.3 TCe RE 시그니처\n-연    식 : 2020년 6월 (2020년식) \n-색    상 : 검정색 \n-주행거리 : 약 6만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-짧은 주행거리\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 11월 24일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"4회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (8,168,449원)","otherCar":"1회 (0원)","ownerChange":"2회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261124","url":"https://www.m-park.co.kr/buy/detail/6111501619","photo":"assets/cars/6111501619.jpg"},{"id":"6101500722","name":"푸조 508 1.6 BlueHDi GT 라인","price":440,"year":"16년07월(16년형)","km":208174,"fuel":"디젤","gear":"오토","color":"","type":"중형차","disp":"1,560cc","carNo":"52마0895","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 11월 24일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"3회 (7,954,252원)","otherCar":"0회 (0원)","ownerChange":"4회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261124","url":"https://www.m-park.co.kr/buy/detail/6101500722","photo":"assets/cars/6101500722.jpg"},{"id":"6111500996","name":"르노(삼성) 뉴 SM7 노바 2.5 SE","price":420,"year":"14년11월(15년형)","km":71760,"fuel":"가솔린","gear":"오토","color":"쥐색","type":"준대형차","disp":"2,495cc","carNo":"28고8537","opts":["내비게이션","후방카메라","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","전자동 에어컨","알루미늄휠","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","후방감지센서","크루즈컨트롤","전자식 파킹브레이크"],"optCount":19,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 르노코리아(삼성) SM7노바 2.5 SE\n-연    식 : 2014년 11월 (2015년식) \n-색    상 : 쥐색 \n-주행거리 : 약 7.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-안드로이트오토 장착\n-버튼시동,전자파킹,짧은주행거리\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 11월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261123","url":"https://www.m-park.co.kr/buy/detail/6111500996","photo":"assets/cars/6111500996.jpg"},{"id":"6111501207","name":"현대 포터II CRDi 더블캡 초장축 프리미엄","price":1110,"year":"20년12월(21년형)","km":180950,"fuel":"디젤","gear":"오토","color":"흰색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"84거5050","opts":["통풍시트","열선핸들","크루즈컨트롤","차선이탈 경보"],"optsAll":["전자동 에어컨","가죽시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","ABS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","크루즈컨트롤","열선핸들","차선이탈 경보시스템"],"optCount":16,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (본넷 단순판금)\n-차    종 : 소형화물 [카고]포터2 1.0톤/더블캡/초장축/(CRDi) 프리미엄\n-연    식 : 2020년 12월 (2021년식) \n-색    상 : 흰색 \n-주행거리 : 약 18.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-공구함 장착\n-차선이탈,통풍시트,풀오토에어컨 등\n-오토밋션\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 11월 17일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (179,010원)","otherCar":"8회 (12,832,350원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"9"},"demoDay":"20261117","url":"https://www.m-park.co.kr/buy/detail/6111501207","photo":"assets/cars/6111501207.jpg"},{"id":"6111500602","name":"기아 신형 스포티지 1.7 2WD 노블레스","price":820,"year":"15년12월(16년형)","km":113094,"fuel":"디젤","gear":"오토","color":"검정","type":"SUV","disp":"1,685cc","carNo":"16러0164","opts":["내비게이션","후방카메라","썬루프","열선핸들","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","크루즈컨트롤","열선핸들"],"optCount":25,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (본넷 단순판금)\n-차    종 : 기아 스포티지 4세대 (QL) 디젤 1.7 2WD 노블레스\n-연    식 : 2015년 12월 (2016년식) \n-색    상 : 검정색 \n-주행거리 : 약 11.3만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-파노라마썬루프,내비,JBL,풀오토에어컨 옵션추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 11월 10일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (1,039,837원)","otherCar":"3회 (3,276,950원)","ownerChange":"2회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"5"},"demoDay":"20261110","url":"https://www.m-park.co.kr/buy/detail/6111500602","photo":"assets/cars/6111500602.jpg"},{"id":"6071501864","name":"르노(삼성) 뉴 SM7 노바 2.0 LPe 택시/렌트카","price":440,"year":"17년06월(17년형)","km":129134,"fuel":"LPG","gear":"오토","color":"검정","type":"준대형차","disp":"1,998cc","carNo":"293어6320","opts":["내비게이션","후방카메라","스마트키"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서","전자식 파킹브레이크"],"optCount":19,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (조수석뒷도어 단순교환)\n-차    종 : 르노코리아(삼성) SM7노바 2.0 LPe\n-연    식 : 2017년 6월 (2017년식) \n-색    상 : 검정색 \n-주행거리 : 약 12.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n (장기렌트 인수 후 판매)\n-사제내비매립,하이패스,블랙박스 등\n-스마트키\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 03일","accident":"무","simple":"있음","flood":"없음","usedChange":"있음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (1,061,725원)","otherCar":"0회 (0원)","ownerChange":"2회","usedChange":"있음","numberChange":"1회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261103","url":"https://www.m-park.co.kr/buy/detail/6071501864","photo":"assets/cars/6071501864.jpg"},{"id":"6071501463","name":"기아 쏘렌토 R 디젤 2.0 2WD TLX 프리미엄","price":480,"year":"10년09월(11년형)","km":93985,"fuel":"디젤","gear":"오토","color":"흰색","type":"SUV","disp":"1,995cc","carNo":"69구1524","opts":["내비게이션","후방카메라","썬루프","통풍시트","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","크루즈컨트롤"],"optCount":25,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 기아 쏘렌토 R 디젤 2WD 2.0 TLX 프리미엄\n-연    식 : 2010년 9월 (2011년식) \n-색    상 : 흰색 \n-주행거리 : 약 9.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-파노라마썬루프\n-사제내비매립\n-짧은KM\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 03일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261103","url":"https://www.m-park.co.kr/buy/detail/6071501463","photo":"assets/cars/6071501463.jpg"},{"id":"6071500388","name":"기아 더 뉴봉고Ⅲ화물 냉동탑차 표준형","price":1070,"year":"20년10월(20년형)","km":192546,"fuel":"디젤","gear":"오토","color":"흰색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"805오1822","opts":["내비게이션","후방카메라"],"optsAll":["내비게이션(매립)","후방카메라","블랙박스","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서"],"optCount":14,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순교환 있음)\n-차    종 : [소형화물][냉동탑]더뉴봉고3 1.0톤/킹캡/초장축/표준형/(듀얼컴프)\n-연    식 : 2020년 10월 (2020년식) \n-색    상 : 흰색 \n-주행거리 : 약 19.2만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-사제내비,후방카메라,블랙박스 장착\n-듀얼컴프\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 03일","accident":"유","simple":"있음","flood":"없음","usedChange":"있음","identification":"양호","change":"4회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (3,686,327원)","otherCar":"6회 (10,771,490원)","ownerChange":"1회","usedChange":"있음","numberChange":"1회","special":"전손 0 회 침수 0 회 도난 0 회","count":"7"},"demoDay":"20261103","url":"https://www.m-park.co.kr/buy/detail/6071500388","photo":"assets/cars/6071500388.jpg"},{"id":"6041500321","name":"제네시스 G90 3.8 AWD 프리미엄 럭셔리","price":1790,"year":"19년09월(19년형)","km":196240,"fuel":"가솔린","gear":"오토","color":"검정","type":"대형차","disp":"3,778cc","carNo":"175구6402","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조","고스트도어"],"optCount":37,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순교환 있음)\n-차    종 : 제네시스 G90 3.8 GDI AWD 프리미엄 럭셔리\n-연    식 : 2019년 9월 (2019년식) \n-색    상 : 검정색 \n-주행거리 : 약 19.6만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-썬루프,뒷자석컴포트2,시그니처디자인셀렉션 옵션추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 03일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"3회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"8회 (9,099,764원)","otherCar":"3회 (1,465,667원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"11"},"demoDay":"20261103","url":"https://www.m-park.co.kr/buy/detail/6041500321","photo":"assets/cars/6041500321.jpg"},{"id":"6031502363","name":"현대 팰리세이드 3.8 가솔린 AWD 프레스티지","price":1690,"year":"21년02월(21년형)","km":149305,"fuel":"가솔린","gear":"오토","color":"청색","type":"SUV","disp":"3,778cc","carNo":"266무9479","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","사이드스텝","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":36,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (앞휀더,도어 단순교환)\n-차    종 : 현대 팰리세이드 가솔린 3.8 4WD 프레스티지\n-연    식 : 2021년 2월 (2021년식) \n-색    상 : 쥐색 \n-주행거리 : 약 14.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다 (렌트이력 없음)\n-테크2,패밀리,디자인버건디\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 11월 03일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"3회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"4회 (6,320,409원)","otherCar":"1회 (1,840,360원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"5"},"demoDay":"20261103","url":"https://www.m-park.co.kr/buy/detail/6031502363","photo":"assets/cars/6031502363.jpg"},{"id":"6101502341","name":"기아 신형 K5 하이브리드(DL3) 2.0 HEV 노블레스","price":2240,"year":"23년08월(23년형)","km":104179,"fuel":"가솔린+전기","gear":"오토","color":"흰색","type":"중형차","disp":"1,999cc","carNo":"227무8671","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":35,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 기아 K5 3세대 하이브리드 2.0 노블레스\n-연    식 : 2023년 8월 (2023년식) \n-색    상 : 흰색 \n-주행거리 : 약 10.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-NO PAINT (도색없음)\n-컴포트\n-드라이브와이즈\n-HUD\n-선루프\n-내비게이션\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 11월 02일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261102","url":"https://www.m-park.co.kr/buy/detail/6101502341","photo":"assets/cars/6101502341.jpg"},{"id":"6101502308","name":"현대 스타리아 2.2 디젤 카고 5인승 모던","price":1990,"year":"21년09월(22년형)","km":44642,"fuel":"디젤","gear":"오토","color":"쥐색","type":"RV/승합","disp":"2,199cc","carNo":"86러5431","opts":["후방카메라","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보","후측방 경보"],"optsAll":["후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","후방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","차선이탈 경보시스템","후측방 경보시스템(BSD)","고속도로주행보조"],"optCount":21,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (트렁크 단순교환)\n-차    종 : 현대 스타리아 2WD 디젤 카고 모던 5인승\n-연    식 : 2021년 9월 (2021년식) \n-색    상 : 쥐색 \n-주행거리 : 약 4.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-룸미러후방카메라 장착\n-스마트키 2개 보유\n-짧은주행거리\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 30일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (1,722,620원)","otherCar":"1회 (1,423,807원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261030","url":"https://www.m-park.co.kr/buy/detail/6101502308","photo":"assets/cars/6101502308.jpg"},{"id":"6101502173","name":"기아 봉고Ⅲ화물 냉동탑차 1톤 킹캡","price":800,"year":"18년04월(19년형)","km":244003,"fuel":"디젤","gear":"오토","color":"흰색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"94부5592","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 10월 29일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"부식","change":"2회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"침수","damage":"0회"},"ins":{"myCar":"3회 (2,813,259원)","otherCar":"3회 (5,684,966원)","ownerChange":"5회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"6"},"demoDay":"20261029","url":"https://www.m-park.co.kr/buy/detail/6101502173","photo":"assets/cars/6101502173.jpg"},{"id":"6101502008","name":"BMW 5시리즈(7세대) 530i xDrive M 스포츠팩","price":1540,"year":"18년03월(18년형)","km":201565,"fuel":"가솔린","gear":"오토","color":"검정","type":"중형차","disp":"1,998cc","carNo":"56더8147","opts":["내비게이션","후방카메라","썬루프","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","4WD(4륜구동)","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","고속도로주행보조"],"optCount":34,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : BMW 5시리즈 (G30) 530i xDrive M 스포츠\n-연    식 : 2018년 3월 (2018년식) \n-색    상 : 카본블랙 \n-주행거리 : 약 20.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다 (가족간 이전)\n-NOPAINT,NOACCIDENT\n-스마트키 2개 + 디스플레이키 보유\n-잘 관리 된 차량\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 29일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (3,637,006원)","otherCar":"0회 (0원)","ownerChange":"3회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20261029","url":"https://www.m-park.co.kr/buy/detail/6101502008","photo":"assets/cars/6101502008.jpg"},{"id":"6101501857","name":"기아 더 뉴봉고Ⅲ화물 윙바디 수동식","price":1420,"year":"22년05월(22년형)","km":142732,"fuel":"디젤","gear":"오토","color":"흰색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"815오4251","opts":["후방카메라","차선이탈 경보"],"optsAll":["후방카메라","블랙박스","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","ABS","TCS","후방감지센서","차선이탈 경보시스템"],"optCount":10,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 성능기록부 참고 (본넷 단순교환)\n-차    종 : 소형화물 [윙바디]더뉴봉고3 1.0톤/킹캡/초장축\n-연    식 : 2022년 5월 (2022년식) \n-색    상 : 흰색 \n-주행거리 : 약 14.2만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-차선이탈\n-후방카메라\n-오토미션\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 26일","accident":"유","simple":"있음","flood":"없음","usedChange":"있음","identification":"양호","change":"2회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (1,533,441원)","otherCar":"1회 (4,503,352원)","ownerChange":"1회","usedChange":"있음","numberChange":"2회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261026","url":"https://www.m-park.co.kr/buy/detail/6101501857","photo":"assets/cars/6101501857.jpg"},{"id":"6101501560","name":"BMW 그란투리스모(GT) 5시리즈 GT 35i xDrive 럭셔리","price":990,"year":"20년07월(17년형)","km":111444,"fuel":"가솔린","gear":"오토","color":"은색","type":"중형차","disp":"2,979cc","carNo":"323주9031","opts":["내비게이션","후방카메라","썬루프","열선핸들","스마트키","크루즈컨트롤","파워트렁크","HUD"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","4WD(4륜구동)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","HUD(헤드업디스플레이)","고스트도어"],"optCount":31,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 성능기록부 참고\n-차    종 : BMW 5시리즈 GT (F07) 535i xDrive\n-연    식 : 2020년 7월 (2017년식) \n-색    상 : 은색 \n-주행거리 : 약 11.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-미국 직수입차량\n-썬루프,고스트도어,파워트렁크,브라운시트 등\n-엔진미션 충격없고 소음 없음\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 21일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"5회","metal":"2회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (648,860원)","otherCar":"1회 (1,323,560원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261021","url":"https://www.m-park.co.kr/buy/detail/6101501560","photo":"assets/cars/6101501560.jpg"},{"id":"6101501398","name":"쉐보레(대우) 올란도 2.0 디젤 LT 세이프티 팩","price":340,"year":"15년01월(15년형)","km":152353,"fuel":"디젤","gear":"오토","color":"청색","type":"RV/승합","disp":"1,998cc","carNo":"35우2994","opts":["내비게이션","후방카메라","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤"],"optCount":21,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순교환)\n-차    종 : 쉐보레 올란도 2.0 디젤 LT 세이프티팩\n-연    식 : 2015년 1월 (2015년식) \n-색    상 : 블루 \n-주행거리 : 약 15.2만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-안드로이드오토\n-스마트키 2개 보유\n-관리 잘 된 차량\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 20일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"4회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"4회 (9,665,989원)","otherCar":"2회 (1,227,114원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"6"},"demoDay":"20261020","url":"https://www.m-park.co.kr/buy/detail/6101501398","photo":"assets/cars/6101501398.jpg"},{"id":"6101501353","name":"현대 그랜드스타렉스 어린이보호차 15인승","price":940,"year":"18년01월(18년형)","km":145893,"fuel":"디젤","gear":"오토","color":"노란","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"79두9385","opts":["내비게이션","후방카메라"],"optsAll":["내비게이션(매립)","후방카메라","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","ABS","TCS","ESP/VDC","후방감지센서","오토 슬라이딩도어","사이드스텝"],"optCount":15,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 현대 그랜드 스타렉스 15인승 어린이 버스\n-연    식 : 2018년 1월 (2018년식) \n-색    상 : 노란색 \n-주행거리 : 약 14.6만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-자동문 장착\n-사제내비매립\n-키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 19일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"3회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20261019","url":"https://www.m-park.co.kr/buy/detail/6101501353","photo":"assets/cars/6101501353.jpg"},{"id":"6101501331","name":"현대 쏘나타(DN8) G2.0 인스퍼레이션","price":2390,"year":"22년07월(22년형)","km":69656,"fuel":"가솔린","gear":"오토","color":"검정","type":"중형차","disp":"1,999cc","carNo":"159노4341","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","HUD","차선이탈 경보","후측방 경보","어라운드뷰"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","어라운드뷰","고속도로주행보조"],"optCount":35,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (단순교환)\n-차    종 : 현대 쏘나타 (DN8) 2.0 인스퍼레이션\n-연    식 : 2022년 7월 (2022년식) \n-색    상 : 검정색 \n-주행거리 : 약 7만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-파노라마썬루프,서라운드뷰,후측방모니터 추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 19일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"4회 (5,060,197원)","otherCar":"1회 (706,449원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"5"},"demoDay":"20261019","url":"https://www.m-park.co.kr/buy/detail/6101501331","photo":"assets/cars/6101501331.jpg"},{"id":"6101501217","name":"현대 코나 1.6 가솔린 2WD 아이언맨 에디션","price":990,"year":"19년06월(19년형)","km":171717,"fuel":"가솔린","gear":"오토","color":"쥐색","type":"SUV","disp":"1,591cc","carNo":"38수0126","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","HUD","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","열선핸들","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":29,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 현대 코나 1.6 터보 2WD 아이언맨 에디션\n-연    식 : 2019년 6월 (2019년식) \n-색    상 : 쥐색 \n-주행거리 : 약 17.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-통풍시트,차선이탈,후측방감지,헤드업디스플레이 등 풀옵션\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 보상 ★","check":{"date":"2026년 10월 19일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (1,433,336원)","otherCar":"2회 (6,521,080원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20261019","url":"https://www.m-park.co.kr/buy/detail/6101501217","photo":"assets/cars/6101501217.jpg"},{"id":"6061501602","name":"현대 코나 일렉트릭 EV 프리미엄","price":1470,"year":"18년12월(19년형)","km":169276,"fuel":"전기","gear":"오토","color":"쥐색","type":"SUV","disp":null,"carNo":"22고8897","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","HUD","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","HUD(헤드업디스플레이)","차선이탈 경보시스템","후측방 경보시스템(BSD)","고속도로주행보조"],"optCount":33,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (트렁크 단순교환)\n-차    종 : 현대 코나 일렉트릭 프리미엄\n-연    식 : 2018년 12월 (2019년식) \n-색    상 : 회색 \n-주행거리 : 약 16.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-썬루프,충전어시스트,스마트센스,하이패스룸미러,프리미엄팩,윈터팩\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 10월 14일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (1,885,462원)","otherCar":"3회 (5,056,480원)","ownerChange":"2회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"4"},"demoDay":"20261014","url":"https://www.m-park.co.kr/buy/detail/6061501602","photo":"assets/cars/6061501602.jpg"},{"id":"6061501383","name":"혼다 CR-V(5세대) 1.5 2WD EX-L","price":1690,"year":"19년02월(19년형)","km":119015,"fuel":"가솔린","gear":"오토","color":"쥐색","type":"SUV","disp":"1,498cc","carNo":"47도1022","opts":["내비게이션","후방카메라","썬루프","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","후방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","차선이탈 경보시스템","고속도로주행보조"],"optCount":27,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 혼다 CR-V 5세대 1.5 EX-L 2WD\n-연    식 : 2019년 2월 (2019년식) \n-색    상 : 쥐색 \n-주행거리 : 약 11.9만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 10월 14일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (1,113,410원)","otherCar":"1회 (1,061,760원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"2"},"demoDay":"20261014","url":"https://www.m-park.co.kr/buy/detail/6061501383","photo":"assets/cars/6061501383.jpg"},{"id":"6021501535","name":"현대 팰리세이드 2.2 디젤 AWD 프레스티지","price":2290,"year":"20년01월(20년형)","km":107271,"fuel":"디젤","gear":"오토","color":"밤색","type":"SUV","disp":"2,199cc","carNo":"248조6743","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","버튼시동/스마트키","블랙박스","4WD(4륜구동)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":32,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 현대 팰리세이드 디젤 2.2 4WD 프레스티지\n-연    식 : 2020년 1월 (2020년식) \n-색    상 : 브라운 \n-주행거리 : 약 10.7만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n (장기렌트 인수 후 판매)\n-듀얼썬루프,패밀리 옵션추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 10월 14일","accident":"무","simple":"없음","flood":"없음","usedChange":"있음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"3회 (4,064,601원)","otherCar":"5회 (8,032,811원)","ownerChange":"2회","usedChange":"있음","numberChange":"1회","special":"전손 0 회 침수 0 회 도난 0 회","count":"8"},"demoDay":"20261014","url":"https://www.m-park.co.kr/buy/detail/6021501535","photo":"assets/cars/6021501535.jpg"},{"id":"6101500607","name":"기아 더 뉴카니발(YP) 리무진 7인승 디젤 프레지던트","price":1530,"year":"18년12월(19년형)","km":74860,"fuel":"디젤","gear":"오토","color":"","type":"RV/승합","disp":"2,199cc","carNo":"60다6974","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","파워트렁크"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","에어백(운전석)","에어백(동반석)","에어백(사이드)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서","열선핸들","파워 트렁크","고속도로주행보조"],"optCount":25,"comment":"안녕하세요!!\n주식회사 차들\n담당자입니다\n제가 직접 매입한 차량만 광고 하고있으며\n절대 허위매물은 취급하지 않습니다\n최고가 매입 최저가 판매\n친절히 상담 해드리겠습니다..*^^*\n\n\n▶▶▶▶▶▶▶▶차량설명◀◀◀◀◀◀◀◀\n\n사고유무: 완전무사고,단순,오일한방울 세는곳 없습니다 (성능기록부 확인가능합니다)\n차 종: [기아]더 뉴 카니발 디젤 7인승 리무진 프레지던트 (7인승)\n연 식: 2019 년 (2018-12-07)\n주행거리: 74,860km\n색 상: 블랙\n내 / 외관: 실내크리닝 및 광택까지 완료한 차량입니다.\n옵션사항: 완전무사고,프레지던트풀옵(옵션만367만원),스마트내비게이션,드라이브와이즈2,프리미엄팩,듀얼썬루프,KRELL프리미엄사운드,220V인버터,비흡연,1인신조\n\n\n▶▶▶▶▶ 허위매물일 시 헛걸음 보상 및 경비100만원 지원 ◀◀◀◀◀\n▶▶▶▶▶ 허위매물일 시 헛걸음 보상 및 경비100만원 지원 ◀◀◀◀◀\n▶▶▶▶▶ 허위매물일 시 헛걸음 보상 및 경비100만원 지원 ◀◀◀◀◀\n\n\n▶▶▶▶▶▶▶▶차량관리상태◀◀◀◀◀◀◀◀\n\n★엔진:부조현상이나 잡소리 없이 완벽한 컨디션 유지\n★미션:변속슬립이나 튕김현상 전혀 없으며 완벽한 컨디션 유지\n★하체 및 기타:오일누유 전혀 없으며 작동 안되는 부분 일체 없습니다\n★타이어 및 소모품상태: 타이어 최근 교체하였스며 엔진오일및 소모품관리 상태를 마친 차량입니다\n★비흡연 차량으로 소모품교환 및 모든정비를 마친 상태이며 실내 주차장에 전시 되어 있습니다\n\n\n▶▶▶▶▶▶▶▶문의방법◀◀◀◀◀◀◀◀\n\n언제든 연락주시면 상세하게 설명 드리도록 하겠습니다\n차량은 인천 서구 엠파크허브 [주식회사 차들] 343호에서 보실수 있습니다\n거리가 너무 멀거나 도저히 차량 보러오실 시간이 안되시면 언제든지 편하게 말씀해주세요\n출장 서비스 및 탁송도 가능 합니다\n\n\n▶▶▶▶▶▶▶▶차량 구입 방법◀◀◀◀◀◀◀◀\n\n★전액 무보증=무설정 할부가능 국내 최저 이율로 맞춰 드리겠습니다\n★전액현금 구매 및 기존차량과 대차도 가능합니다\n★카드 구매 및 현금영수증 세금계산서 100% 발급 가능합니다","check":{"date":"2026년 10월 12일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"4회 (3,842,638원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"4"},"demoDay":"20261012","url":"https://www.m-park.co.kr/buy/detail/6101500607","photo":"assets/cars/6101500607.jpg"},{"id":"6101500157","name":"기아 신형 카니발(KA4) 9인승 디젤 프레스티지","price":1290,"year":"22년06월(23년형)","km":225354,"fuel":"디젤","gear":"오토","color":"흰색","type":"RV/승합","disp":"2,151cc","carNo":"296두7022","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","차선이탈 경보시스템","후측방 경보시스템(BSD)","고속도로주행보조"],"optCount":31,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 외관 단순교환,판금 있음 (성능기록부 참고)\n-차    종 : 기아 카니발 4세대 디젤 9인승 프레스티지\n-연    식 : 2022년 6월 (2023년식) \n-색    상 : 흰색 \n-주행거리 : 약 22.5만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-드라이브와이즈,정품내비 옵션추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 10월 06일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"4회 (4,627,977원)","otherCar":"2회 (7,059,510원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"6"},"demoDay":"20261006","url":"https://www.m-park.co.kr/buy/detail/6101500157","photo":"assets/cars/6101500157.jpg"},{"id":"6101500205","name":"기아 올 뉴모닝 가솔린 스마트","price":220,"year":"11년07월(12년형)","km":114054,"fuel":"가솔린","gear":"오토","color":"빨강","type":"경차","disp":"998cc","carNo":"55보3036","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 10월 02일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"2회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"6회 (1,814,570원)","otherCar":"4회 (6,118,328원)","ownerChange":"5회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"10"},"demoDay":"20261002","url":"https://www.m-park.co.kr/buy/detail/6101500205","photo":"assets/cars/6101500205.jpg"},{"id":"6101500198","name":"KG모빌리티(쌍용) 코란도 투리스모 2.0 4WD 11인승 GT","price":350,"year":"13년08월(14년형)","km":160156,"fuel":"디젤","gear":"오토","color":"흰색","type":"RV/승합","disp":"1,998cc","carNo":"70머6514","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 10월 02일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"4회 (2,266,676원)","otherCar":"0회 (0원)","ownerChange":"3회","usedChange":"없음","numberChange":"1회","special":"전손 0 회 침수 0 회 도난 0 회","count":"4"},"demoDay":"20261002","url":"https://www.m-park.co.kr/buy/detail/6101500198","photo":"assets/cars/6101500198.jpg"},{"id":"6091501504","name":"벤츠 S클래스(6세대) S350L d 4매틱","price":1850,"year":"15년11월(16년형)","km":229998,"fuel":"디젤","gear":"오토","color":"검정","type":"대형차","disp":"2,987cc","carNo":"45거0301","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 09월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"2회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/6091501504","photo":"assets/cars/6091501504.jpg"},{"id":"6061501118","name":"쉐보레(대우) 트레일블레이저 1.35 가솔린 프리미어","price":1240,"year":"21년02월(22년형)","km":101368,"fuel":"가솔린","gear":"오토","color":"흰색","type":"SUV","disp":"1,341cc","carNo":"388어5591","opts":["후방카메라","열선핸들","스마트키","크루즈컨트롤","파워트렁크","차선이탈 경보","후측방 경보"],"optsAll":["후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":28,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 쉐보레 트레일블레이저 2WD 1.3 터보 가솔린 프리미어\n-연    식 : 2021년 2월 (2022년식) \n-색    상 : 흰색 \n-주행거리 : 약 10.1만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-셀렉티브패키지 추가 (LED헤드램프,스마트하이빔,후측방,파워트렁크 등)\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 23일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/6061501118","photo":"assets/cars/6061501118.jpg"},{"id":"6061500966","name":"KG모빌리티(쌍용) 올 뉴코란도 1.6 디젤 2WD 딜라이트","price":720,"year":"19년04월(19년형)","km":184936,"fuel":"디젤","gear":"오토","color":"남색","type":"SUV","disp":"1,597cc","carNo":"05마4767","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","알루미늄휠","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","하이패스","후방감지센서","크루즈컨트롤","열선핸들","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":24,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (운전석 앞휀더 단순교환)\n-차    종 : KG모빌리티(쌍용) 뷰티풀코란도 2WD 디젤 1.6 딜라이트\n-연    식 : 2019년 4월 (2019년식) \n-색    상 : 남색 \n-주행거리 : 약 18.5만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다\n-정품내비,딥컨트롤패키지,프리미엄시트 추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/6061500966","photo":"assets/cars/6061500966.jpg"},{"id":"6051501659","name":"르노(삼성) SM6 1.5 dCi LE","price":440,"year":"17년01월(16년형)","km":131953,"fuel":"디젤","gear":"오토","color":"쥐색","type":"중형차","disp":"1,461cc","carNo":"22더0235","opts":["후방카메라","스마트키","크루즈컨트롤"],"optsAll":["후방카메라","버튼시동/스마트키","블랙박스","알루미늄휠","가죽시트","전동시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","ESP/VDC","TPMS(타이어공기압)","후방감지센서","크루즈컨트롤"],"optCount":17,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (운전석 앞휀더 단순교환)\n-차    종 : 르노코리아(삼성) SM6 디젤 1.5 DCI LE\n-연    식 : 2017년 1월 (2016년식) \n-색    상 : 쥐색 \n-주행거리 : 약 13.2만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-가성비 최고\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/6051501659","photo":"assets/cars/6051501659.jpg"},{"id":"6021500299","name":"쉐보레(대우) 트레일블레이저 1.35 가솔린 RS","price":1290,"year":"21년04월(22년형)","km":104869,"fuel":"가솔린","gear":"오토","color":"흰색","type":"SUV","disp":"1,341cc","carNo":"374버5017","opts":["내비게이션","후방카메라","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크","차선이탈 경보","후측방 경보"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크","차선이탈 경보시스템","후측방 경보시스템(BSD)"],"optCount":29,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 단순판금 및 교환 있음 (트렁크)\n-차    종 : 쉐보레 트레일블레이저 2WD 1.3 터보 가솔린 RS\n-연    식 : 2021년 4월 (2022년식) \n-색    상 : 흰색 \n-주행거리 : 약 10.5만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n (장기렌트 인수 후 판매)\n-프리미엄패키지,셀렉티브패키지 옵션추가\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 23일","accident":"유","simple":"있음","flood":"없음","usedChange":"있음","identification":"양호","change":"1회","metal":"2회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/6021500299","photo":"assets/cars/6021500299.jpg"},{"id":"5111500001","name":"KG모빌리티(쌍용) 뉴 코란도C 2.0 2WD CVT 최고급형","price":260,"year":"13년10월(14년형)","km":132510,"fuel":"디젤","gear":"오토","color":"","type":"SUV","disp":"1,998cc","carNo":"61무7303","opts":["내비게이션","후방카메라","열선핸들","스마트키","크루즈컨트롤"],"optsAll":["내비게이션(매립)","후방카메라","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","가죽시트","열선시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","후방감지센서","크루즈컨트롤","열선핸들"],"optCount":18,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 성능기록부 참조\n-차    종 : KG모빌리티(쌍용) 뉴코란도C 2WD 2.0 CVT 최고급형\n-연    식 : 2013년 10월 (2014년식) \n-색    상 : 흰색 \n-주행거리 : 약 13.2만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-블랙박스 장착\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 23일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"3회","metal":"1회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/5111500001","photo":"assets/cars/5111500001.jpg"},{"id":"5101500904","name":"링컨 뉴MKS 3.7 FWD","price":350,"year":"13년07월(13년형)","km":84383,"fuel":"가솔린","gear":"오토","color":"검정","type":"대형차","disp":"3,726cc","carNo":"18거1820","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","차선이탈 경보"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","전자동 에어컨","알루미늄휠","HID/LED 헤드램프","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","후방감지센서","전방감지센서","크루즈컨트롤","SPAS(자동주차)","열선핸들","차선이탈 경보시스템"],"optCount":29,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 무사고 (조수석앞휀더 단순교환)\n-차    종 : 링컨 뉴 MKS 3.7\n-연    식 : 2013년 7월 (2013년식) \n-색    상 : 검정색 \n-주행거리 : 약 8.4만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-1인신조 차량입니다.\n-렌트이력 없음\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 23일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260923","url":"https://www.m-park.co.kr/buy/detail/5101500904","photo":"assets/cars/5101500904.jpg"},{"id":"6091501360","name":"기아 봉고Ⅲ화물 1.2톤 표준캡 초장축","price":1550,"year":"16년08월(16년형)","km":69923,"fuel":"디젤","gear":"수동","color":"흰색","type":"화물/특장/캠핑카","disp":"2,497cc","carNo":"87조7750","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 09월 18일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (310,000원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20260918","url":"https://www.m-park.co.kr/buy/detail/6091501360","photo":"assets/cars/6091501360.jpg"},{"id":"6091501179","name":"기아 올 뉴쏘렌토 R2.2 2WD 노블레스","price":890,"year":"15년07월(15년형)","km":145932,"fuel":"디젤","gear":"오토","color":"쥐색","type":"SUV","disp":"2,199cc","carNo":"11저4703","opts":["내비게이션","후방카메라","썬루프","통풍시트","열선핸들","스마트키","크루즈컨트롤","파워트렁크"],"optsAll":["내비게이션(매립)","후방카메라","썬루프(일반형)","파노라마 썬루프","버튼시동/스마트키","블랙박스","스톱앤고(ISG)","전자동 에어컨","알루미늄휠","가죽시트","전동시트","열선시트","통풍시트","CD/MP3 플레이어","에어백(운전석)","에어백(동반석)","에어백(사이드)","에어백(커튼)","ABS","TCS","ESP/VDC","TPMS(타이어공기압)","ECM 룸미러","하이패스","후방감지센서","전방감지센서","크루즈컨트롤","전자식 파킹브레이크","열선핸들","파워 트렁크"],"optCount":30,"comment":"안녕하세요. 주식회사 차들 담당자입니다. \n차량에 관심을 가져주셔서 대단히 감사합니다. \n현재 고객님께서 보시고있는 차량은 제가 직접 매입 한 차량이며,\n100% 실매물임을 이름을 걸고 약속드립니다. \n\n★ 차량설명 ★\n-사고여부 : 완전무사고\n-차    종 : 기아 올 뉴 쏘렌토 디젤 2WD 2.2 노블레스\n-연    식 : 2015년 7월 (2015년식) \n-색    상 : 쥐색 \n-주행거리 : 약 14.6만km  \n-내 / 외관 : 실내와 실외가 깨끗합니다. 생활 스크레치정도만 있습니다. \n-관리상태 : 모든 정비를 마친 상태입니다. \n\n★ 차량의 특징 ★\n-파노라마썬루프 추가\n-안드로이드오토 장착\n-7인승\n-스마트키 2개 보유\n-전국 최저가 도전\n-출고 전 시운전 및 리프트확인 가능\n\n★ 허위매물일 시 헛걸음 보상 ★","check":{"date":"2026년 09월 17일","accident":"무","simple":"없음","flood":"없음","usedChange":"없음","identification":"양호","change":"0회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260917","url":"https://www.m-park.co.kr/buy/detail/6091501179","photo":"assets/cars/6091501179.jpg"},{"id":"6081501976","name":"쉐보레(대우) 크루즈 4도어 2.0 디젤 LTZ+","price":230,"year":"11년08월(12년형)","km":121915,"fuel":"디젤","gear":"오토","color":"","type":"준중형차","disp":"1,998cc","carNo":"26로6980","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 08월 28일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"2회 (4,790,240원)","otherCar":"1회 (1,140,300원)","ownerChange":"2회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"3"},"demoDay":"20260828","url":"https://www.m-park.co.kr/buy/detail/6081501976","photo":"assets/cars/6081501976.jpg"},{"id":"6071502156","name":"기아 올 뉴카렌스 1.7 VGT 디젤 프레스티지","price":539,"year":"13년05월(14년형)","km":132647,"fuel":"디젤","gear":"오토","color":"","type":"RV/승합","disp":"1,685cc","carNo":"21보6433","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 07월 29일","accident":"유","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"3회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"0회 (0원)","otherCar":"0회 (0원)","ownerChange":"0회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"0"},"demoDay":"20260729","url":"https://www.m-park.co.kr/buy/detail/6071502156","photo":"assets/cars/6071502156.jpg"},{"id":"6061500469","name":"KG모빌리티(쌍용) 코란도 스포츠 CX7 4WD 클럽","price":450,"year":"15년07월(16년형)","km":207639,"fuel":"디젤","gear":"오토","color":"","type":"픽업","disp":"1,998cc","carNo":"85노5091","opts":[],"optsAll":[],"optCount":0,"comment":"","check":{"date":"2026년 06월 11일","accident":"무","simple":"있음","flood":"없음","usedChange":"없음","identification":"양호","change":"1회","metal":"0회","scratch":"0회","irregular":"0회","corrosion":"0회","damage":"0회"},"ins":{"myCar":"1회 (435,668원)","otherCar":"0회 (0원)","ownerChange":"1회","usedChange":"없음","numberChange":"0회","special":"전손 0 회 침수 0 회 도난 0 회","count":"1"},"demoDay":"20260611","url":"https://www.m-park.co.kr/buy/detail/6061500469","photo":"assets/cars/6061500469.jpg"}]</script>
+<script>
+(function(){
+  'use strict';
+  var CARS = JSON.parse(document.getElementById('carData').textContent);
+  var KAKAO = 'https://open.kakao.com/me/chadeul';
+  var INSTA = 'https://www.instagram.com/used_chadeul/';
+  var TOTAL = CARS.length;
+
+  var state = { q: '', fuel: '전체', price: '전체', sort: 'new' };
+  var FUELS = ['전체', '가솔린', '디젤', '하이브리드', '전기', 'LPG', '수소'];
+  var PRICES = [
+    { k: '전체', test: function(){ return true; } },
+    { k: '1천만 이하', test: function(p){ return p <= 1000; } },
+    { k: '1~2천만', test: function(p){ return p > 1000 && p <= 2000; } },
+    { k: '2~3천만', test: function(p){ return p > 2000 && p <= 3000; } },
+    { k: '3~5천만', test: function(p){ return p > 3000 && p <= 5000; } },
+    { k: '5천만+', test: function(p){ return p > 5000; } }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $('grid'), empty = $('empty'), resultText = $('resultText'), reset = $('reset');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+  function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function fmtPrice(p){ return Number(p).toLocaleString('ko-KR'); }
+  function fmtKm(km){
+    if (km >= 10000){
+      var v = Math.round(km / 1000) / 10;
+      return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + '만km';
+    }
+    return Number(km).toLocaleString('ko-KR') + 'km';
+  }
+  function fuelKey(f){
+    if (f === '가솔린+전기') return '하이브리드';
+    if (f === '수소+전기') return '수소';
+    return f;
+  }
+  function fuelLabel(f){
+    if (f === '가솔린+전기') return '하이브리드';
+    if (f === '수소+전기') return '수소전기';
+    return f;
+  }
+  function fuelDetail(f){
+    if (f === '가솔린+전기') return '하이브리드 (가솔린+전기)';
+    if (f === '수소+전기') return '수소전기 (수소+전기)';
+    return f;
+  }
+  function stateInfo(c){
+    var a = c.check.accident, s = c.check.simple;
+    if (a === '유') return { cls: 'alert', text: '사고 이력 있음' };
+    if (s === '있음') return { cls: 'warn', text: '단순수리 있음' };
+    return { cls: 'ok', text: '완전 무사고' };
+  }
+
+  /* ── 필터 칩 만들기 ── */
+  function buildChips(){
+    var fc = $('fuelChips'), pc = $('priceChips');
+    fc.innerHTML = FUELS.map(function(f){
+      var n = f === '전체' ? TOTAL : CARS.filter(function(c){ return fuelKey(c.fuel) === f; }).length;
+      return '<button type="button" class="chip" data-fuel="' + esc(f) + '" aria-pressed="' + (f === state.fuel) + '">' +
+        esc(f) + (f === '전체' ? '' : ' <span class="cnt">' + n + '</span>') + '</button>';
+    }).join('');
+    pc.innerHTML = PRICES.map(function(p, i){
+      var n = CARS.filter(function(c){ return p.test(c.price); }).length;
+      return '<button type="button" class="chip" data-price="' + esc(p.k) + '" aria-pressed="' + (p.k === state.price) + '">' +
+        esc(p.k) + (i === 0 ? '' : ' <span class="cnt">' + n + '</span>') + '</button>';
+    }).join('');
+  }
+
+  /* ── 정렬 ── */
+  function sortList(list){
+    var s = state.sort;
+    return list.slice().sort(function(a, b){
+      if (s === 'price-asc') return (a.price - b.price) || newer(a, b);
+      if (s === 'price-desc') return (b.price - a.price) || newer(a, b);
+      if (s === 'km-asc') return (a.km - b.km) || newer(a, b);
+      return newer(a, b);
+    });
+  }
+  function newer(a, b){
+    if (a.demoDay !== b.demoDay) return a.demoDay < b.demoDay ? 1 : -1;
+    return a.id < b.id ? 1 : -1;
+  }
+
+  function filtered(){
+    var q = norm(state.q);
+    var pr = PRICES.filter(function(p){ return p.k === state.price; })[0];
+    return CARS.filter(function(c){
+      if (q && norm(c.name).indexOf(q) === -1 && norm(c.carNo).indexOf(q) === -1) return false;
+      if (state.fuel !== '전체' && fuelKey(c.fuel) !== state.fuel) return false;
+      if (pr && !pr.test(c.price)) return false;
+      return true;
+    });
+  }
+
+  function cardHTML(c, i){
+    var st = stateInfo(c);
+    var opts = c.opts || [];
+    var tags = opts.slice(0, 4).map(function(o){ return '<span class="tag">' + esc(o) + '</span>'; }).join('');
+    if (opts.length > 4) tags += '<span class="tag more">+' + (opts.length - 4) + '</span>';
+    return '<button class="car" type="button" data-id="' + esc(c.id) + '" aria-label="' + esc(c.name) + ' 상세 보기">' +
+      '<div class="ph">' +
+        '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '" width="520" height="390" ' + (i < 3 ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async">' +
+        '<span class="sticker"><i class="dot ' + st.cls + '"></i>' + esc(st.text) + '</span>' +
+        '<span class="plate">' + esc(c.carNo) + '</span>' +
+      '</div>' +
+      '<div class="cb">' +
+        '<div class="price">' + fmtPrice(c.price) + '<span class="pu">만원</span></div>' +
+        '<div class="cname">' + esc(c.name) + '</div>' +
+        '<div class="cmeta">' + esc(c.year) + ' · ' + fmtKm(c.km) + ' · ' + esc(fuelLabel(c.fuel)) + ' · ' + esc(c.gear) + '</div>' +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      '</div>' +
+    '</button>';
+  }
+
+  function render(){
+    var list = sortList(filtered());
+    grid.innerHTML = list.map(cardHTML).join('');
+    var active = !!(state.q || state.fuel !== '전체' || state.price !== '전체');
+    if (list.length === 0){
+      empty.hidden = false;
+      resultText.innerHTML = '조건에 맞는 매물 <b>0</b>대';
+    } else {
+      empty.hidden = true;
+      resultText.innerHTML = (active ? '조건에 맞는 실매물' : '전체 실매물') + ' <b>' + list.length + '</b>대' +
+        (active ? ' <span>· 전체 ' + TOTAL + '대</span>' : '');
+    }
+    reset.hidden = !active;
+    $('lotN').textContent = TOTAL;
+  }
+
+  function apply(){
+    render();
+  }
+
+  /* ── 이벤트 ── */
+  $('q').addEventListener('input', function(e){ state.q = e.target.value; apply(); });
+  $('sort').addEventListener('change', function(e){ state.sort = e.target.value; apply(); });
+  $('fuelChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.fuel = b.getAttribute('data-fuel');
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    apply();
+  });
+  $('priceChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.price = b.getAttribute('data-price');
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    apply();
+  });
+  function resetAll(){
+    state.q = ''; state.fuel = '전체'; state.price = '전체';
+    $('q').value = '';
+    buildChips();
+    apply();
+  }
+  reset.addEventListener('click', resetAll);
+  $('emptyReset').addEventListener('click', resetAll);
+
+  /* ── 상세 시트 ── */
+  var root = $('sheetRoot'), shScroll = $('shScroll'), shFoot = $('shFoot'), shClose = $('shClose');
+  var lastFocus = null;
+
+  function specCell(k, v, dim){
+    return '<div><dt>' + esc(k) + '</dt><dd>' + (dim ? '<span class="dim">' + esc(v) + '</span>' : esc(v)) + '</dd></div>';
+  }
+  function kv(k, v, cls){
+    return '<div class="kv"><span>' + esc(k) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(v) + '</b></div>';
+  }
+
+  function openSheet(id){
+    var c = CARS.filter(function(x){ return x.id === id; })[0];
+    if (!c) return;
+    lastFocus = document.activeElement;
+    var st = stateInfo(c);
+    var k = c.check, ins = c.ins;
+    var accCls = k.accident === '유' ? 'alert' : 'ok';
+    var simpCls = k.simple === '있음' ? 'warn' : 'ok';
+    var floodCls = k.flood === '있음' ? 'alert' : 'ok';
+
+    var mainOpts = c.opts || [], allOpts = c.optsAll || [];
+    var optTitle = mainOpts.length ? '주요 옵션' : '옵션 정보';
+    var optTag = function(o){ return '<span class="tag">' + esc(o) + '</span>'; };
+    var optsHTML = '';
+    if (mainOpts.length) optsHTML += '<div class="tags all">' + mainOpts.map(optTag).join('') + '</div>';
+    if (allOpts.length) optsHTML += '<h4>등록된 전체 옵션 ' + allOpts.length + '개</h4><div class="tags all">' + allOpts.map(optTag).join('') + '</div>';
+    if (!optsHTML) optsHTML = '<p class="none">엠파크에 등록된 옵션 정보가 없습니다.</p>';
+
+    var commentHTML = c.comment
+      ? '<section class="sec"><h3>판매자 차량 설명</h3><div class="comment">' + esc(c.comment) + '</div></section>'
+      : '';
+
+    shScroll.innerHTML =
+      '<img class="sh-photo" src="' + esc(c.photo) + '" alt="' + esc(c.name) + '" width="520" height="390">' +
+      '<div class="sh-body">' +
+        '<div>' +
+          '<div class="sh-top">' +
+            '<div class="sh-price">' + fmtPrice(c.price) + '<span class="pu">만원</span></div>' +
+            '<span class="sticker inline"><i class="dot ' + st.cls + '"></i>' + esc(st.text) + '</span>' +
+          '</div>' +
+          '<h2 class="sh-name" id="shName">' + esc(c.name) + '</h2>' +
+          '<div class="sh-sub"><span class="plate">' + esc(c.carNo) + '</span><span class="kicker">주식회사 차들 공식 인증 실매물</span></div>' +
+        '</div>' +
+        '<dl class="spec">' +
+          specCell('연식', c.year) +
+          specCell('주행거리', Number(c.km).toLocaleString('ko-KR') + 'km') +
+          specCell('연료', fuelDetail(c.fuel)) +
+          specCell('변속기', c.gear) +
+          specCell('색상', c.color || '정보 없음', !c.color) +
+          specCell('차종', c.type || '정보 없음', !c.type) +
+          specCell('배기량', c.disp || '정보 없음', !c.disp) +
+          specCell('성능점검일', k.date || '정보 없음', !k.date) +
+          specCell('차량번호', c.carNo) +
+          specCell('엠파크 매물번호', c.id) +
+        '</dl>' +
+        '<section class="sec"><h3>' + optTitle + '</h3>' + optsHTML + '</section>' +
+        commentHTML +
+        '<section class="sec">' +
+          '<h3>성능점검기록부 <span class="hsub">점검일 ' + esc(k.date || '-') + '</span></h3>' +
+          '<div class="panel">' +
+            kv('사고 (단순수리 제외)', k.accident, accCls) +
+            kv('단순수리', k.simple, simpCls) +
+            kv('침수', k.flood, floodCls) +
+            kv('용도변경', k.usedChange) +
+            kv('동일성 확인', k.identification) +
+          '</div>' +
+          '<div class="panel grid2">' +
+            kv('교환', k.change) + kv('판금/용접', k.metal) +
+            kv('흠집', k.scratch) + kv('요철', k.irregular) +
+            kv('부식', k.corrosion) + kv('손상', k.damage) +
+          '</div>' +
+          '<h4>보험이력</h4>' +
+          '<div class="panel">' +
+            kv('내차피해', ins.myCar) +
+            kv('타차피해', ins.otherCar) +
+            kv('소유자 변경', ins.ownerChange) +
+            kv('용도 변경 이력', ins.usedChange) +
+            kv('특수 사고이력', ins.special) +
+          '</div>' +
+          '<p class="note">성능점검기록부 세부 항목(점검표·사진)은 엠파크 매물 상세 페이지에서 확인할 수 있습니다. ' +
+            '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">엠파크에서 기록부 보기 ›</a></p>' +
+        '</section>' +
+      '</div>';
+
+    shFoot.innerHTML =
+      '<a class="btn btn-kakao btn-lg" href="' + KAKAO + '" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.2C6.9 3.2 2.8 6.5 2.8 10.6c0 2.6 1.7 4.9 4.4 6.2-.2.9-.8 2.5-.9 2.9 0 .3.2.5.5.4.4-.1 2.2-1.4 3.2-2.1.7.1 1.4.2 2 .2 5.1 0 9.2-3.3 9.2-7.6S17.1 3.2 12 3.2z"/></svg>' +
+        '카톡으로 문의하기</a>' +
+      '<div class="foot-row">' +
+        '<a class="btn btn-ig" href="' + INSTA + '" target="_blank" rel="noopener">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>' +
+          '인스타 DM</a>' +
+        '<a class="btn btn-out" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="엠파크 원본 페이지에서 성능점검기록부 보기">엠파크 원본·기록부</a>' +
+      '</div>';
+
+    shScroll.scrollTop = 0;
+    root.hidden = false;
+    document.body.classList.add('lock');
+    shClose.focus();
+  }
+
+  function closeSheet(){
+    if (root.hidden) return;
+    root.hidden = true;
+    document.body.classList.remove('lock');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.car');
+    if (b) openSheet(b.getAttribute('data-id'));
+  });
+  shClose.addEventListener('click', closeSheet);
+  root.addEventListener('click', function(e){ if (e.target.hasAttribute('data-close')) closeSheet(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+
+  buildChips();
+  apply();
+})();
+</script>
+</body>
+</html>
