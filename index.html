@@ -256,6 +256,7 @@ button{font:inherit;color:inherit}
 .kv b.ok{color:var(--ok)}
 .kv b.warn{color:var(--warn)}
 .kv b.alert{color:var(--alert)}
+.kv.full{grid-column:1/-1}
 .note{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--quiet)}
 .note a{font-weight:600;text-decoration:none}
 .kv b.mut{color:var(--quiet);font-weight:600}
@@ -285,7 +286,7 @@ button{font:inherit;color:inherit}
 .rankbox{background:var(--panel);border-radius:16px;padding:4px 14px}
 .rank-row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13.5px}
 .rank-row + .rank-row{border-top:1px solid var(--line)}
-.rank-row .rk{flex:none;width:106px;color:var(--quiet);font-weight:600;line-height:1.35}
+.rank-row .rk{flex:none;width:110px;color:var(--quiet);font-weight:600;line-height:1.35}
 .rank-row .rv{display:flex;flex-wrap:wrap;gap:5px}
 .rank-row .rv .none{color:var(--ok);font-weight:600}
 .badchip{display:inline-block;background:rgba(242,125,114,.16);color:#FFB4AC;border:1px solid rgba(242,125,114,.45);border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;line-height:1.25}
@@ -611,8 +612,8 @@ button{font:inherit;color:inherit}
   function specCell(k, v, dim){
     return '<div><dt>' + esc(k) + '</dt><dd>' + (dim ? '<span class="dim">' + esc(v) + '</span>' : esc(v)) + '</dd></div>';
   }
-  function kv(k, v, cls){
-    return '<div class="kv"><span>' + esc(k) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(v) + '</b></div>';
+  function kv(k, v, cls, wrap){
+    return '<div class="kv' + (wrap ? ' ' + wrap : '') + '"><span>' + esc(k) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(v) + '</b></div>';
   }
 
   /* 옵션: 엠파크 등록 옵션 코드를 외관·내장 / 안전 / 편의 / 멀티미디어로 나눠 체크 표시 */
@@ -637,7 +638,7 @@ button{font:inherit;color:inherit}
   function perfDetailHTML(p){
     if (!p) return '';
     var h = '';
-    h += '<h4>점검 기본 정보</h4><div class="panel grid2">' +
+    h += '<h4>점검 기본 정보</h4><div class="panel">' +
       kv('검사 유효기간', (p.validFrom && p.validTo) ? (p.validFrom + ' ~ ' + p.validTo) : '-') +
       kv('최초 등록일', p.regDate || '-') +
       kv('원동기 형식', p.motorForm || '-') +
@@ -646,10 +647,10 @@ button{font:inherit;color:inherit}
     h += '<h4>종합 상태</h4><div class="panel grid2">' +
       kv('주행거리 및 계기', p.kmState || '-', p.kmState === '불량' ? 'alert' : (p.kmState ? 'ok' : '')) +
       kv('튜닝', p.tuning || '-', p.tuning === '없음' ? 'ok' : 'warn') +
-      kv('특별이력(침수·화재)', p.special || '-', p.special === '없음' ? 'ok' : 'alert') +
+      kv('특별이력', p.special || '-', p.special === '없음' ? 'ok' : 'alert') +
       kv('리콜 대상', p.recall + (p.recallState ? ' · ' + p.recallState : ''), p.recall === '해당없음' ? 'ok' : 'warn') +
       kv('용도변경', p.purpose || '-', p.purpose === '없음' ? 'ok' : 'warn') +
-      (p.emission ? kv('배출가스', p.emission) : '') +
+      (p.emission ? kv('배출가스', p.emission, '', 'full') : '') +
       '</div>';
     var ranks = p.ranks || [];
     var anyBad = ranks.some(function(r){ return r.bad && r.bad.length; });
